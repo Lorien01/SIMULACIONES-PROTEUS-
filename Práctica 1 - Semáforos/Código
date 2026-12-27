@@ -1,0 +1,71 @@
+// Asignación de Pines según tu circuito físico
+// Semáforo Vehicular 1 (Abajo)
+const int v1_rojo = 2;
+const int v1_amarillo = 3;
+const int v1_verde = 4;
+
+// Semáforo Vehicular 2 (Arriba)
+const int v2_rojo = 5;
+const int v2_amarillo = 6;
+const int v2_verde = 7;
+
+// Semáforo Peatonal (Izquierda)
+const int peat_verde = 8;  // LED-GREEN (Cruzar)
+const int peat_rojo = 9;   // LED-RED (No cruzar)
+
+void setup() {
+  // Configuramos todos los pines como salidas digitales
+  pinMode(v1_rojo, OUTPUT);
+  pinMode(v1_amarillo, OUTPUT);
+  pinMode(v1_verde, OUTPUT);
+  
+  pinMode(v2_rojo, OUTPUT);
+  pinMode(v2_amarillo, OUTPUT);
+  pinMode(v2_verde, OUTPUT);
+  
+  pinMode(peat_verde, OUTPUT);
+  pinMode(peat_rojo, OUTPUT);
+}
+
+void loop() {
+  // FASE 1: Vehicular 1 en VERDE, Vehicular 2 en ROJO, Peatones en ROJO
+  digitalWrite(v1_verde, HIGH);
+  digitalWrite(v1_amarillo, LOW);
+  digitalWrite(v1_rojo, LOW);
+
+  digitalWrite(v2_verde, LOW);
+  digitalWrite(v2_amarillo, LOW);
+  digitalWrite(v2_rojo, HIGH);
+
+  digitalWrite(peat_verde, LOW);
+  digitalWrite(peat_rojo, HIGH);
+  delay(5000); // 5 segundos de verde vehicular 1
+
+  // FASE 2: Vehicular 1 pasa a AMARILLO, los demás siguen igual
+  digitalWrite(v1_verde, LOW);
+  digitalWrite(v1_amarillo, HIGH);
+  delay(2000); // 2 segundos de precaución
+
+  // FASE 3: Vehicular 1 en ROJO, Vehicular 2 pasa a VERDE, Peatones en VERDE (Cruce seguro)
+  digitalWrite(v1_amarillo, LOW);
+  digitalWrite(v1_rojo, HIGH);
+
+  digitalWrite(v2_rojo, LOW);
+  digitalWrite(v2_verde, HIGH);
+
+  digitalWrite(peat_rojo, LOW);
+  digitalWrite(peat_verde, HIGH);
+  delay(5000); // 5 segundos de cruce para vehículos 2 y peatones
+
+  // FASE 4: Vehicular 2 pasa a AMARILLO y Peatones parpadean o se detienen
+  digitalWrite(v2_verde, LOW);
+  digitalWrite(v2_amarillo, HIGH);
+  digitalWrite(peat_verde, LOW);
+  digitalWrite(peat_rojo, HIGH); // Peatones rojo de nuevo
+  delay(2000); // 2 segundos de precaución en calle 2
+
+  // FASE 5: Vehicular 2 pasa a ROJO antes de volver a empezar el ciclo
+  digitalWrite(v2_amarillo, LOW);
+  digitalWrite(v2_rojo, HIGH);
+  delay(1000); // 1 segundo de seguridad en toda la intersección
+}
